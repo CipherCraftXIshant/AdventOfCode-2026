@@ -15,12 +15,13 @@ public class Main {
         List<Map.Entry<Integer, Integer>> entries =
                 new ArrayList<>(freq.entrySet());
 
+        // Sort by frequency in ascending order
         entries.sort((a, b) ->
-                b.getValue().compareTo(a.getValue()));
+                Integer.compare(a.getValue(), b.getValue()));
 
         long ans = 1;
 
-        System.out.println("Top 3 IDs:");
+        System.out.println("Three least frequent IDs:");
 
         for (int i = 0; i < 3; i++) {
             int id = entries.get(i).getKey();
